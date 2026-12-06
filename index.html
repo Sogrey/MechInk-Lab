@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MechInk Lab · 交互式 3D 机械原理示例</title>
+<meta name="description" content="MechInk Lab 是 Inkworks Skill 的交互式 3D 机械原理示例库。旋转、剖视、分步演示，拖动周期图让零件运动与讲解同步。">
+<meta name="theme-color" content="#f8f9fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MechInk Lab · 交互式 3D 机械原理示例">
+<meta property="og:description" content="把机械原理画成一张会动的图。浏览器原生交互 3D，无需安装重型软件。">
+<meta property="og:image" content="assets/engine-3d.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23161b26'/><circle cx='16' cy='16' r='5.5' fill='%23e5482f'/><circle cx='16' cy='16' r='2' fill='%23f8f9fb'/></svg>">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+
+<div class="sheet" aria-hidden="true">
+  <div class="zones zones-top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones zones-bottom"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones zones-left"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+  <div class="zones zones-right"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+</div>
+
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="MechInk Lab 首页">
+      <span class="brand-mark">MECHINK LAB</span>
+      <span class="brand-name"><b>机械原理可视化</b><br>INTERACTIVE 3D MECHANICS</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#cases">案例</a>
+      <a href="#board">路线</a>
+      <a href="#about">关于</a>
+      <a class="ext" href="https://github.com/Sogrey/MechInk-Lab" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MechInk Lab / 机械原理可视化实验室</p>
+        <h1>把机械原理<br>画成<em>会动的图</em></h1>
+        <p class="lede">一个用 <b>Inkworks Skill</b> 搭建的 3D 机械原理示例库。每个案例都能旋转、剖视、分步，并拖动周期图让零件运动与讲解同步。浏览器原生运行，不需要安装重型软件。</p>
+      </div>
+      <aside class="spec" aria-label="项目概况">
+        <div class="spec-head"><span>Project spec</span><span>2026.12</span></div>
+        <dl class="spec-rows">
+          <div><dt>已上线案例</dt><dd class="hot">01</dd></div>
+          <div><dt>演示形式</dt><dd>WebGL 3D</dd></div>
+          <div><dt>运行依赖</dt><dd>0</dd></div>
+          <div><dt>许可</dt><dd>MIT</dd></div>
+        </dl>
+        <div class="stamp"><span>INKWORKS SKILL</span><b>OPEN SOURCE</b></div>
+      </aside>
+    </section>
+
+    <section class="section" id="cases">
+      <header class="section-head">
+        <span class="block-letter">A</span>
+        <span class="section-title">全部案例 / Cases</span>
+        <span class="section-note">01 个已上线，6 个规划中</span>
+      </header>
+
+      <article class="case">
+        <a class="case-media" href="cases/engine-3d/standalone.html" aria-label="打开内燃机 3D 演示">
+          <img src="assets/engine-3d.png" alt="直列四缸四冲程内燃机的三维剖视演示截图，带零件标注和转速控制条" width="1440" height="900" loading="lazy">
+          <span class="fig-badge"><b>图 01</b>直列四缸 · 四冲程汽油机 · 剖视</span>
+        </a>
+        <div class="case-body">
+          <div class="case-kicker"><span>FIG. 01 / ENGINE</span><span class="live">已上线</span></div>
+          <h3><a href="cases/engine-3d/standalone.html">内燃机是怎么工作的</a></h3>
+          <p>四个活塞、四道工序，一分钟重复上千次。把转速放慢，看看进气、压缩、做功、排气怎样接力，把燃烧变成曲轴的转动。</p>
+          <dl>
+            <div><dt>机构</dt><dd>直列四缸</dd></div>
+            <div><dt>循环</dt><dd>720° / 两圈</dd></div>
+            <div><dt>点火顺序</dt><dd>1-3-4-2</dd></div>
+            <div><dt>交互</dt><dd>旋转 / 单步 / 回放</dd></div>
+          </dl>
+          <div class="tags" aria-label="案例标签">
+            <span class="tag in"><i></i>进气</span>
+            <span class="tag co"><i></i>压缩</span>
+            <span class="tag pw"><i></i>做功</span>
+            <span class="tag ex"><i></i>排气</span>
+            <span class="tag">双顶置凸轮</span>
+            <span class="tag">缸压曲线</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="cases/engine-3d/standalone.html">打开演示 <span class="arrow">→</span></a>
+            <a class="btn" href="cases/engine-3d/">源码与参数</a>
+          </div>
+          <p class="case-note">单文件版可直接双击打开；源码版需要用静态服务运行。</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="board">
+      <header class="section-head">
+        <span class="block-letter">B</span>
+        <span class="section-title">规划中 / On the board</span>
+        <span class="section-note">按机械类型逐步补齐</span>
+      </header>
+      <div class="board">
+        <article class="planned">
+          <span class="idx">CASE 02</span>
+          <h4>打气筒</h4>
+          <p>单向阀启闭、气体流动与压力累积。</p>
+        </article>
+        <article class="planned">
+          <span class="idx">CASE 03</span>
+          <h4>曲柄滑块</h4>
+          <p>旋转运动与往复运动的互换。</p>
+        </article>
+        <article class="planned">
+          <span class="idx">CASE 04</span>
+          <h4>直齿轮啮合</h4>
+          <p>齿比、转向与接触点的移动。</p>
+        </article>
+        <article class="planned">
+          <span class="idx">CASE 05</span>
+          <h4>凸轮从动件</h4>
+          <p>轮廓曲线决定从动件的运动规律。</p>
+        </article>
+        <article class="planned">
+          <span class="idx">CASE 06</span>
+          <h4>四杆连杆</h4>
+          <p>轨迹、摆角与急回特性。</p>
+        </article>
+        <article class="planned">
+          <span class="idx">CASE 07</span>
+          <h4>蜗轮蜗杆</h4>
+          <p>大减速比与自锁条件。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <h2>关于 Inkworks</h2>
+        <p>Inkworks 是一套给 AI 编程助手用的机械原理可视化技能。它把一台机器拆成几何、运动学和文字，再用一张工程图把它们装回去：浅灰零件、墨线轮廓、编号气泡，以及一条可以拖动的周期图。</p>
+        <p>每个案例都是一个独立的静态页面，结构和参数都可以继续修改。压力、位移等读数是在模型条件下的演示值，工程使用前请自行核验。</p>
+        <p><a href="README.md">阅读项目说明</a> 或 <a href="https://github.com/Sogrey/MechInk-Lab" target="_blank" rel="noopener">在 GitHub 查看源码</a>。</p>
+      </div>
+      <ol class="steps">
+        <li><b>01</b><span>描述机械结构、运动流程和需要展示的关键阶段。</span></li>
+        <li><b>02</b><span>用 Inkworks Skill 交给 AI 生成 3D 演示页面。</span></li>
+        <li><b>03</b><span>放进 cases/ 目录，更新首页导航和 README 示例清单。</span></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 MechInk Lab · MIT License · Built with Inkworks Skill</span>
+    <span class="right">
+      <a href="https://github.com/Sogrey/MechInk-Lab" target="_blank" rel="noopener">GitHub</a>
+      <a href="README.md">README</a>
+      <a href="#top">回到顶部 ↑</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
