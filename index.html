@@ -31,7 +31,6 @@
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="#cases">案例</a>
-      <a href="#board">路线</a>
       <a href="#about">关于</a>
       <a class="ext" href="https://github.com/Sogrey/MechInk-Lab" target="_blank" rel="noopener">GitHub <span>↗</span></a>
     </nav>
@@ -48,7 +47,7 @@
       <aside class="spec" aria-label="项目概况">
         <div class="spec-head"><span>Project spec</span><span>2026.12</span></div>
         <dl class="spec-rows">
-          <div><dt>已上线案例</dt><dd class="hot">01</dd></div>
+          <div><dt>已上线案例</dt><dd class="hot">07</dd></div>
           <div><dt>演示形式</dt><dd>WebGL 3D</dd></div>
           <div><dt>运行依赖</dt><dd>0</dd></div>
           <div><dt>许可</dt><dd>MIT</dd></div>
@@ -61,7 +60,7 @@
       <header class="section-head">
         <span class="block-letter">A</span>
         <span class="section-title">全部案例 / Cases</span>
-        <span class="section-note">01 个已上线，6 个规划中</span>
+        <span class="section-note">07 个已上线，源码可二开</span>
       </header>
 
       <article class="case">
@@ -94,45 +93,45 @@
           <p class="case-note">单文件版可直接双击打开；源码版需要用静态服务运行。</p>
         </div>
       </article>
-    </section>
 
-    <section class="section" id="board">
-      <header class="section-head">
-        <span class="block-letter">B</span>
-        <span class="section-title">规划中 / On the board</span>
-        <span class="section-note">按机械类型逐步补齐</span>
-      </header>
-      <div class="board">
-        <article class="planned">
-          <span class="idx">CASE 02</span>
+      <div class="mini-head">共 07 例 · 点击卡片打开</div>
+      <div class="grid">
+        <a class="mini" href="cases/pump/">
+          <img src="assets/pump.png" alt="打气筒剖视演示缩略图：杯形活塞与单向阀" width="1280" height="860" loading="lazy">
+          <span class="mini-tag">图 02 · CASE 02</span>
           <h4>打气筒</h4>
-          <p>单向阀启闭、气体流动与压力累积。</p>
-        </article>
-        <article class="planned">
-          <span class="idx">CASE 03</span>
+          <p>单向阀与杯形活塞：缸压胜过胎压才放行，越打越晚开。</p>
+        </a>
+        <a class="mini" href="cases/slider-crank/">
+          <img src="assets/slider-crank.png" alt="曲柄滑块机构演示缩略图" width="1280" height="860" loading="lazy">
+          <span class="mini-tag">图 03 · CASE 03</span>
           <h4>曲柄滑块</h4>
-          <p>旋转运动与往复运动的互换。</p>
-        </article>
-        <article class="planned">
-          <span class="idx">CASE 04</span>
-          <h4>直齿轮啮合</h4>
-          <p>齿比、转向与接触点的移动。</p>
-        </article>
-        <article class="planned">
-          <span class="idx">CASE 05</span>
-          <h4>凸轮从动件</h4>
-          <p>轮廓曲线决定从动件的运动规律。</p>
-        </article>
-        <article class="planned">
-          <span class="idx">CASE 06</span>
+          <p>旋转与往复互换的基础骨架，内燃机与压气机的心脏。</p>
+        </a>
+        <a class="mini" href="cases/spur-gears/">
+          <img src="assets/spur-gears.png" alt="直齿轮副啮合演示缩略图" width="1280" height="860" loading="lazy">
+          <span class="mini-tag">图 04 · CASE 04</span>
+          <h4>直齿轮副</h4>
+          <p>20 齿带动 32 齿：减速 1.6 倍、转向相反，接触点停在节点。</p>
+        </a>
+        <a class="mini" href="cases/cam-follower/">
+          <img src="assets/cam-follower.png" alt="凸轮从动件演示缩略图" width="1280" height="860" loading="lazy">
+          <span class="mini-tag">图 05 · CASE 05</span>
+          <h4>凸轮机构</h4>
+          <p>升程-停留-回程全写在轮廓里，复位弹簧保证不腾空。</p>
+        </a>
+        <a class="mini" href="cases/four-bar/">
+          <img src="assets/four-bar.png" alt="四杆连杆机构演示缩略图" width="1280" height="860" loading="lazy">
+          <span class="mini-tag">图 06 · CASE 06</span>
           <h4>四杆连杆</h4>
-          <p>轨迹、摆角与急回特性。</p>
-        </article>
-        <article class="planned">
-          <span class="idx">CASE 07</span>
+          <p>曲柄摇杆的急回摆：慢程 199° / 快程 161°，K≈1.24。</p>
+        </a>
+        <a class="mini" href="cases/worm-gear/">
+          <img src="assets/worm-gear.png" alt="蜗轮蜗杆传动演示缩略图" width="1280" height="860" loading="lazy">
+          <span class="mini-tag">图 07 · CASE 07</span>
           <h4>蜗轮蜗杆</h4>
-          <p>大减速比与自锁条件。</p>
-        </article>
+          <p>减速 24:1；导程角小于摩擦角时还能自锁，可以试试反驱动。</p>
+        </a>
       </div>
     </section>
 
