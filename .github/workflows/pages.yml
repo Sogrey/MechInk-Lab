@@ -1,0 +1,77 @@
+name: Deploy to GitHub Pages
+
+# First run only: Settings > Pages > Build and deployment > Source: GitHub Actions
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Stage static site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp -R index.html assets cases README.md LICENSE _site/
+          cp .nojekyll _site/
+
+      - name: Validate required files
+        run: |
+          set -euo pipefail
+          required=(
+            index.html
+            assets/site.css
+            assets/engine-3d.png
+            cases/engine-3d/index.html
+            cases/engine-3d/standalone.html
+            cases/engine-3d/vendor/three/three.module.js
+          )
+          for f in "${required[@]}"; do
+            if [ ! -f "_site/$f" ]; then
+              echo "::error::Missing required file: $f"
+              exit 1
+            fi
+          done
+          echo "Static site size: $(du -sh _site | cut -f1)"
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
