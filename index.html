@@ -162,20 +162,25 @@
 
 </div>
 <script>
-  // 懒加载图片预解码：进入视口前完成 decode，避免滚动时出现空白
+  // 懒加载图片预解码：加载完成后立即 fetch + decode 内联回 src，
+  // 不依赖 <img loading="lazy"> 的触发时机（慢网/CDN 下 lazy 节流会导致滚动空白）
   (() => {
     const imgs = document.querySelectorAll('img[loading="lazy"]');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const img = e.target;
-          io.unobserve(img);
-          img.decode ? img.decode().catch(() => {}) : null;
-        }
-      }, { rootMargin: '400px 0px' });
-      imgs.forEach((img) => io.observe(img));
-    }
+    if (!imgs.length) return;
+    const warm = (img) => fetch(img.src)
+      .then((r) => r.blob())
+      .then((blob) => createImageBitmap(blob))
+      .then((bmp) => {
+        const cv = document.createElement('canvas');
+        cv.width = bmp.width; cv.height = bmp.height;
+        cv.getContext('2d').drawImage(bmp, 0, 0);
+        img.src = cv.toDataURL('image/png');
+        return img.decode();
+      })
+      .catch(() => {});
+    document.readyState === 'complete'
+      ? imgs.forEach(warm)
+      : addEventListener('load', () => imgs.forEach(warm), { once: true });
   })();
 </script>
 </body>
