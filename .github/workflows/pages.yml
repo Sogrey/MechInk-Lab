@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site
-          cp -R index.html assets cases README.md LICENSE _site/
+          cp -R index.html assets cases vendor README.md LICENSE _site/
           cp .nojekyll _site/
 
       - name: Validate required files
@@ -38,9 +38,15 @@ jobs:
             index.html
             assets/site.css
             assets/engine-3d.png
+            vendor/three/three.module.js
             cases/engine-3d/index.html
             cases/engine-3d/standalone.html
-            cases/engine-3d/vendor/three/three.module.js
+            cases/pump/index.html
+            cases/spur-gears/index.html
+            cases/cam-follower/index.html
+            cases/four-bar/index.html
+            cases/worm-gear/index.html
+            cases/slider-crank/index.html
           )
           for f in "${required[@]}"; do
             if [ ! -f "_site/$f" ]; then
