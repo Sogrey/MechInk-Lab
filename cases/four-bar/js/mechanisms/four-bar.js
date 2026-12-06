@@ -111,22 +111,23 @@ export default {
       g.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, to.y - from.y, to.z - from.z).normalize());
       return g;
     };
-    const mkBar = (len, mat, n) => {
+    // 杆件几何与官方示例一致：从 0（起始铰）跨到 len（末端铰），translate(len/2) 居中
+    const mkBar = (len, mat) => {
       const g = new THREE.Group();
-      g.add(part(new THREE.BoxGeometry(len, 0.17, 0.24).translate(n / 2, 0, 0), mat));
+      g.add(part(new THREE.BoxGeometry(len, 0.17, 0.24).translate(len / 2, 0, 0), mat));
       return g;
     };
 
     /* ---------- 杆件 ---------- */
-    const crank = mkBar(R1 - 0.34, M.steel, 0.34);   // A → B（含销长）
+    const crank = mkBar(R1, M.steel);     // A → B 全长
     root.add(crank);
-    const tick = markLine(0.22, R1 - 0.16);
-    tick.rotation.z = -Math.PI / 2;   // 沿曲柄杆身
-    tick.position.set(0, 0.14, 0.02); // 抬到杆身上方，肉眼易读
+    const tick = markLine(0.22, 0.30);    // 转向标记：红色短线，贴在杆身中段
+    tick.rotation.z = -Math.PI / 2;       // 沿曲柄杆身
+    tick.position.set(0, 0.10, 0.02);
     crank.add(tick);
-    const coupler = mkBar(R2 - 0.34, M.alloy, 0.34);
+    const coupler = mkBar(R2, M.alloy);   // B → C 全长
     root.add(coupler);
-    const rocker = mkBar(R3 - 0.34, M.dark, 0.34);
+    const rocker = mkBar(R3, M.dark);     // D → C 全长
     root.add(rocker);
 
     /* ---------- 机架梁 A–D（第四根杆） ---------- */
@@ -135,7 +136,12 @@ export default {
     /* ---------- 铰链销 ---------- */
     const pinB = part(xCyl(0.07, 0.74, 18), M.steel); root.add(pinB);
     const pinC = part(xCyl(0.07, 0.74, 18), M.alloy); root.add(pinC);
-    [A, D].forEach((p) => root.add(part(xCyl(0.075, 0.74, 18), M.steel)));
+    // 铰 A / 铰 D 的固定销：定位到 A、D 关节（跨接机架梁与曲柄/摇杆平面），此前漏了定位
+    [A, D].forEach((p) => {
+      const pin = part(xCyl(0.075, 0.74, 18), M.steel);
+      pin.position.set(0.29, p.y, p.z);
+      root.add(pin);
+    });
 
     /* ---------- 底座与支柱 ---------- */
     const frame = new THREE.Group();
