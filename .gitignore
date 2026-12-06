@@ -1,0 +1,10 @@
+# Local Pages build output
+_site/
+
+# Local tooling and skill state
+.temp/
+
+# OS and Python caches
+.DS_Store
+__pycache__/
+*.pyc
