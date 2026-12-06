@@ -223,6 +223,30 @@ input[type=range]:focus-visible { outline: 2px solid var(--in); outline-offset: 
 
 .nojs { position: fixed; inset: 40% 0 auto; text-align: center; z-index: 5; font-family: var(--mono); }
 
+
+/* ---------- boot overlay ---------- */
+.boot {
+  position: fixed; inset: 0; z-index: 9;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  font: 400 12px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2);
+}
+.boot[hidden] { display: none; }
+.boot-ring {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 2px solid var(--rule); border-top-color: var(--ink);
+  animation: boot-spin .8s linear infinite;
+}
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .boot-ring { animation: none; border-top-color: var(--ink); } }
+
+/* ---------- nojs ---------- */
 /* ---------- short screens ---------- */
 @media (max-height: 820px) and (min-width: 961px) {
   :root { --sheet-pad: 24px; }
