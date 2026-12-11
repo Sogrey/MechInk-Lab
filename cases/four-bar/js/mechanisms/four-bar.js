@@ -105,7 +105,7 @@ export default {
     const root = new THREE.Group();
     scene.add(root);
     const XA = 0.36;                                    // 主杆系平面 x
-    const XB = 0.02;                                    // 连杆错层 x
+    const XB = 0.68;                                    // 连杆错层 x：外移出机架梁（|x|≤0.18）与曲柄/摇杆扫掠层（0.21–0.51），由销 B/C 跨接，避免连杆贯穿梁体
     const aim = (g, from, to, x) => {
       g.position.set(x, from.y, from.z);
       g.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, to.y - from.y, to.z - from.z).normalize());
@@ -134,12 +134,12 @@ export default {
     root.add(part(new THREE.BoxGeometry(0.36, 0.3, 2.6), M.dark));
 
     /* ---------- 铰链销 ---------- */
-    const pinB = part(xCyl(0.07, 0.74, 18), M.steel); root.add(pinB);
-    const pinC = part(xCyl(0.07, 0.74, 18), M.alloy); root.add(pinC);
-    // 铰 A / 铰 D 的固定销：向外伸长（x -0.475..0.675），由外侧支柱托住悬臂端
+    const pinB = part(xCyl(0.07, 0.70, 18), M.steel); root.add(pinB);
+    const pinC = part(xCyl(0.07, 0.70, 18), M.alloy); root.add(pinC);
+    // 铰 A / 铰 D 的固定销：向外伸长（x -0.45..0.51），穿机架梁、外侧由支柱托住，右端止于曲柄/摇杆层外缘（不进连杆层）
     [A, D].forEach((p) => {
-      const pin = part(xCyl(0.075, 1.15, 18), M.steel);
-      pin.position.set(0.10, p.y, p.z);
+      const pin = part(xCyl(0.075, 0.96, 18), M.steel);
+      pin.position.set(0.03, p.y, p.z);
       root.add(pin);
     });
 
@@ -163,8 +163,8 @@ export default {
       aim(crank, A, B, XA);
       aim(coupler, B, C, XB);
       aim(rocker, D, C, XA);
-      pinB.position.set(XB + 0.37, B.y, B.z);
-      pinC.position.set(XB + 0.37, C.y, C.z);
+      pinB.position.set(0.56, B.y, B.z);   // 跨接曲柄层 0.36 与连杆层 0.68，避开梁体
+      pinC.position.set(0.56, C.y, C.z);
     }
 
     const st = () => solveAt(window.__sheet ? window.__sheet.state.theta : 0);
