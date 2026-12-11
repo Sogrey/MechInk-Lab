@@ -25,6 +25,8 @@ MechInk Lab 是 **Inkworks Skill** 的交互式 3D 机械原理示例仓库。
 - ✅ 四杆连杆（曲柄摇杆，急回特性 K≈1.24，传动角实时显示）
 - ✅ 蜗轮蜗杆（单头 24 齿，减速 24:1，带“尝试反驱动”自锁演示）
 - ✅ 外啮合齿轮泵（18/18 等径双轮，齿间容腔搬油，带走油相位与困油演示）
+- ✅ 槽轮机构（四槽日内瓦，拨销转 90° 带一格，锁止弧停歇演示）
+- ✅ 牛头刨床（摆动导杆 + 滑枕，工作行程/回程速比与速度曲线实时显示）
 
 ## 🚀 快速运行
 1. 克隆仓库
@@ -41,7 +43,7 @@ npx serve .
 ```
 3. 浏览器打开 `http://localhost:8080`，选择对应案例预览。
 
-> 性能提示：three.js 只在仓库根 `vendor/three/` 存一份，八个案例通过 importmap 共用；首次访问案例页时会有“正在装载 3D 图纸”遮罩，第二个案例起命中浏览器缓存，基本秒开。
+> 性能提示：three.js 只在仓库根 `vendor/three/` 存一份，十个案例通过 importmap 共用；首次访问案例页时会有“正在装载 3D 图纸”遮罩，第二个案例起命中浏览器缓存，基本秒开。
 
 > 提示：本项目仅为静态网页，不需要后端服务；压力、位移等读数为模型条件下演示值，工程使用前请自行核验。
 
@@ -60,7 +62,7 @@ npx serve .
 mechink-lab/
 ├── .github/workflows/pages.yml # GitHub Pages 自动部署
 ├── .nojekyll           # 关闭 Jekyll 处理
-├── vendor/three/        # 八个案例共用的 three.js（约 1.3MB，避免每例重复携带）
+├── vendor/three/        # 十个案例共用的 three.js（约 1.3MB，避免每例重复携带）
 ├── index.html          # 首页导航
 ├── cases/              # 全部机械演示案例（共享根目录 vendor/three，页面有加载遮罩）
 │   ├── engine-3d/      # 01 内燃机（含 standalone.html 单文件离线版）
@@ -70,7 +72,9 @@ mechink-lab/
 │   ├── cam-follower/   # 05 凸轮从动件
 │   ├── four-bar/       # 06 四杆连杆
 │   ├── worm-gear/      # 07 蜗轮蜗杆
-│   └── gear-pump/      # 08 外啮合齿轮泵
+│   ├── gear-pump/      # 08 外啮合齿轮泵
+│   ├── geneva/         # 09 槽轮机构
+│   └── shaper/         # 10 牛头刨床
 ├── assets/             # 公共样式与缩略图
 └── README.md
 ```
