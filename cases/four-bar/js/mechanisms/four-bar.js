@@ -136,10 +136,10 @@ export default {
     /* ---------- 铰链销 ---------- */
     const pinB = part(xCyl(0.07, 0.74, 18), M.steel); root.add(pinB);
     const pinC = part(xCyl(0.07, 0.74, 18), M.alloy); root.add(pinC);
-    // 铰 A / 铰 D 的固定销：定位到 A、D 关节（跨接机架梁与曲柄/摇杆平面），此前漏了定位
+    // 铰 A / 铰 D 的固定销：向外伸长（x -0.475..0.675），由外侧支柱托住悬臂端
     [A, D].forEach((p) => {
-      const pin = part(xCyl(0.075, 0.74, 18), M.steel);
-      pin.position.set(0.29, p.y, p.z);
+      const pin = part(xCyl(0.075, 1.15, 18), M.steel);
+      pin.position.set(0.10, p.y, p.z);
       root.add(pin);
     });
 
@@ -149,9 +149,11 @@ export default {
     const plate = part(new THREE.BoxGeometry(2.4, 0.15, 4.5), M.dark);
     plate.position.set(0.02, -1.2, 0.1);
     frame.add(plate);
+    // 轴承座支柱放在 x=-0.35 外侧（外伸销下方），避开连杆层[-0.1,0.14]与曲柄层[0.24,0.48]的扫掠空间；
+    // 柱顶 -0.055 与销底轻微搭接（销底 -0.075），视觉上托住外伸销，不与机架梁、运动件穿插
     [A, D].forEach((p) => {
-      const col = ghost(new THREE.BoxGeometry(0.3, 1.35, 0.3));
-      col.position.set(0.02, -0.58, p.z);
+      const col = ghost(new THREE.BoxGeometry(0.14, 1.07, 0.3));
+      col.position.set(-0.35, -0.59, p.z);
       frame.add(col);
     });
 
@@ -173,14 +175,14 @@ export default {
       callouts: [
         { n: 1, name: '曲柄（0.9，最短杆）', at: (v, s) => { const q = solveAt(s.theta); return v.set(XA, q.B.y - 0.62, q.B.z + 0.28); } },
         { n: 2, name: '连杆（2.0）', at: (v, s) => { const q = solveAt(s.theta); return v.set(XB, (q.B.y + q.C.y) / 2 + 0.3, (q.B.z + q.C.z) / 2 - 0.45); } },
-        { n: 3, name: '摇杆（1.55）', at: (v, s) => { const q = solveAt(s.theta); return v.set(XA - 0.4, q.C.y + 0.32, q.C.z - 0.32); } },
+        { n: 3, name: '摇杆（1.55）', at: (v, s) => { const q = solveAt(s.theta); return v.set(XA, (q.C.y + D.y) / 2 + 0.14, (q.C.z + D.z) / 2 - 0.14); } },
         { n: 4, name: '机架梁（2.6，第四根杆）', at: (v) => v.set(0.4, -0.26, 1.86) },
-        { n: 5, name: '铰 A（曲柄轴）', at: (v) => v.set(XA + 0.5, A.y, A.z - 0.12) },
+        { n: 5, name: '铰 A（曲柄轴）', at: (v) => v.set(0.55, 0.12, A.z - 0.08) },
         { n: 6, name: '铰 B', at: (v) => pinB.localToWorld(v.set(0, 0, 0)) },
         { n: 7, name: '铰 C', at: (v) => pinC.localToWorld(v.set(0, 0, 0)) },
         { n: 8, name: '铰 D（摇杆轴）', at: (v) => v.set(XA + 0.5, D.y, D.z - 0.1) },
         { n: 9, name: '底板', at: (v) => v.set(1.0, -1.3, 1.95) },
-        { n: 10, name: '支柱', at: (v) => v.set(0.02, -1.0, -0.55) },
+        { n: 10, name: '支柱（外置轴承座）', at: (v) => v.set(-0.62, -0.95, -0.75) },
         { n: 11, name: '曲柄转向标记', at: (v) => tick.localToWorld(v.set(0, 0, 0)) },
       ],
       readouts: [
