@@ -47,6 +47,7 @@ jobs:
             cases/four-bar/index.html
             cases/worm-gear/index.html
             cases/slider-crank/index.html
+            cases/gear-pump/index.html
           )
           for f in "${required[@]}"; do
             if [ ! -f "_site/$f" ]; then
